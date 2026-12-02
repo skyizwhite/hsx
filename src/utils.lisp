@@ -1,9 +1,7 @@
 (defpackage #:hsx/utils
   (:use #:cl)
   (:import-from #:alexandria
-                #:alist-hash-table
-                #:make-keyword
-                #:symbolicate)
+                #:alist-hash-table)
   (:export #:escape-html-attribute
            #:escape-html-text-content
            #:clsx))

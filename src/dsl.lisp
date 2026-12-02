@@ -57,7 +57,7 @@ To create HSX elements within a Lisp form, use the `hsx` macro again."
 (defmacro defhsx (name element-type)
   ; Use a macro instead of a function to allow semantic indentation, similar to HTML.
   `(defmacro ,name (&body body)
-     `(%create-element ,',element-type ,@body)))
+     (list* '%create-element ',element-type body)))
 
 (defun %create-element (type &rest body)
   (multiple-value-bind (props children)

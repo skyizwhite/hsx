@@ -101,12 +101,12 @@
 
 (defmethod print-object ((element fragment) stream)
   (let ((children (render-children element)))
-    (if children
-        (format stream
-                (if (rest children)
-                    "~<~@{~a~^~:@_~}~:>"
-                    "~<~a~:>")
-                children))))
+    (when children
+      (format stream
+              (if (rest children)
+                  "~<~@{~a~^~:@_~}~:>"
+                  "~<~a~:>")
+              children))))
 
 (defmethod print-object ((element component) stream)
   (let ((result (expand-component element)))
